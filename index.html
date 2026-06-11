@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, My Love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* Prevents blue tap highlight on mobile devices */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            color: #4a4a4a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Clean lock for mobile background screen */
+            position: relative;
+            padding: 15px;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 18px;
+            color: rgba(255, 75, 110, 0.4);
+            animation: floatUp 5s linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Card Container - Optimized for Phone Aspects */
+        .card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(255, 75, 110, 0.12);
+            max-width: 380px; /* Perfect sizing framework for mobile devices */
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            max-height: 90vh;
+            overflow-y: auto; /* Fallback support for very small screens */
+        }
+
+        /* Mobile Scale Adjusted Typography */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.3rem; /* Slightly smaller for phone layout screens */
+            color: #ff4b6e;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 0.95rem; /* Clean scanning layout font size for phones */
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #ff4b6e;
+        }
+
+        /* Interactive Mobile Question Area */
+        .question-box {
+            margin-top: 15px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            border-left: 4px solid #ff4b6e;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .question-text {
+            font-style: italic;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2b2b2b;
+            font-size: 0.95rem;
+        }
+
+        /* Phone Touch-Target Optimized Button */
+        .btn {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 14px 32px; /* Taller touch targets are easier to press on mobile */
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            box-shadow: 0 6px 18px rgba(255, 75, 110, 0.3);
+            width: 100%; /* Spans full screen action on active area */
+        }
+
+        .btn:active {
+            transform: scale(0.98); /* Native touch press response feel */
+            background: #ff2a53;
+        }
+
+        /* Hidden Content Revealed on Click */
+        .reveal-section {
+            display: none;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio element targeting your custom MP3 file -->
+    <audio id="bg-music" src="nastelbom-happy-birthday-471481.mp3" loop></audio>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="card">
+        <!-- Initial View -->
+        <div id="intro-view">
+            <h1>Happy Birthday, Beautiful! ✨</h1>
+            <p>Today is all about celebrating you—the most incredible person in my world. Before we get into the gifts and cake, I want to ask you a quick question that I think about every single day.</p>
+            
+            <div class="question-box">
+                <p class="question-text">
+                    "Have you ever wondered how vibrant, deep, and genuinely beautiful life can be when you are the one lighting it up?"
+                </p>
+                <button class="btn" onclick="revealMessage()">See my answer</button>
+            </div>
+        </div>
+
+        <!-- Revealed Secret View -->
+        <div id="reveal-view" class="reveal-section">
+            <h1>How Life Can Be... ❤️</h1>
+            <p>Before you came along, life was just a sequence of normal, everyday routines. It was fine, but it lacked color.</p>
+            <p>Because of you, I learned how warm a simple smile can feel, how much peace can exist in a quiet moment together, and how exciting the future looks when you're in it. <span class="highlight">You showed me how beautiful life is truly meant to be.</span></p>
+            <p>Thank you for just being you. I hope today reminds you of how deeply loved and irreplaceable you are.</p>
+            <h1 style="font-size: 2.1rem; margin-top: 15px;">I Love You!</h1>
+        </div>
+    </div>
+
+    <script>
+        // Generate random floating background hearts scaled down slightly for tiny phone environments
+        const heartsContainer = document.getElementById('hearts');
+        const heartSymbols = ['❤️', '💖', '✨', '🌸', '💕'];
+        
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = Math.random() * 10 + 14 + 'px';
+            heart.style.animationDuration = Math.random() * 2 + 4 + 's';
+            heartsContainer.appendChild(heart);
+        }
+
+        // Handle the button interaction
+        function revealMessage() {
+            // Trigger background music playback explicitly via user interaction
+            const audio = document.getElementById('bg-music');
+            if (audio) {
+                audio.play().catch(error => {
+                    console.log("Audio playback was constrained by browser environment rules:", error);
+                });
+            }
+
+            document.getElementById('intro-view').style.display = 'none';
+            const revealView = document.getElementById('reveal-view');
+            revealView.style.display = 'block';
+            
+            // Shower concentrated bursts of mobile-sized active heart elements
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const burstHeart = document.createElement('div');
+                    burstHeart.classList.add('heart');
+                    burstHeart.innerText = '❤️';
+                    burstHeart.style.left = Math.random() * 100 + 'vw';
+                    burstHeart.style.animationDuration = '1.8s';
+                    heartsContainer.appendChild(burstHeart);
+                }, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
